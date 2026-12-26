@@ -6,7 +6,7 @@ Reconcilr is an AI payment reconciler. It connects Stripe, Square, and PayPal to
 
 **Pipeline:** Connect processors → Sync transactions → Rule-based + LLM matching → Flag discrepancies → Export report.
 
-**Current status:** Scaffolded. Landing page, auth, dashboard shell exist. Core matching engine and payment connectors are not built.
+**Current status:** Scaffolded + deployed. Landing page, auth, dashboard shell exist and are live. Core matching engine and payment connectors are not built.
 
 ## Key Decisions Already Made
 
@@ -16,7 +16,21 @@ Reconcilr is an AI payment reconciler. It connects Stripe, Square, and PayPal to
 - **Matching:** Custom TypeScript engine (rule-based + LLM-assisted fuzzy match)
 - **LLM:** OpenAI GPT-4o (fuzzy matching, discrepancy explanation)
 - **Payments:** Stripe
-- **Deployment:** Not yet deployed
+
+## Live Deployment
+
+**URL:** https://reconcilr-production.up.railway.app
+
+| Field | Value |
+|---|---|
+| Project ID | `528b648b-227a-42bd-8bc2-7b62a9061581` |
+| Service ID | `31eaae4f-346e-4c80-ae38-996eacc5704f` |
+| Environment | production |
+| Region | sfo |
+| Status | ✅ Online |
+| Last deployed | 2026-12-26 13:51 IST |
+
+> **⚠️ Env vars not yet configured** on Railway — Supabase, OpenAI, Plaid, Stripe, Square, PayPal all need to be added. Only `PORT` and Railway defaults are set.
 
 ## File Structure
 

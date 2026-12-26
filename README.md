@@ -147,6 +147,75 @@ Flagged:
 | Monitoring | Sentry |
 | Hosting | Vercel + Supabase |
 
+## Railway Deployment
+
+Reconcilr is deployed on Railway.
+
+### Live URL
+
+**https://reconcilr-production.up.railway.app**
+
+### Railway Project Details
+
+| Field | Value |
+|---|---|
+| **Project name** | reconcilr |
+| **Project ID** | `528b648b-227a-42bd-8bc2-7b62a9061581` |
+| **Environment** | production |
+| **Environment ID** | `087e3205-bc8d-4ab1-9091-ac1f6d08be52` |
+| **Region** | sfo (San Francisco) |
+| **Status** | ✅ Online |
+| **Replicas** | 1 running, 0 crashed |
+
+### Service Details
+
+| Field | Value |
+|---|---|
+| **Service name** | reconcilr |
+| **Service ID** | `31eaae4f-346e-4c80-ae38-996eacc5704f` |
+| **Latest deployment ID** | `486564ce-9383-4385-be2a-ad145faba1e2` |
+| **Deployment status** | ✅ SUCCESS |
+| **Last deployed** | 2026-12-26 13:51:18 IST |
+| **Public domain** | `reconcilr-production.up.railway.app` |
+| **Internal domain** | `reconcilr.railway.internal` |
+| **Port** | 3000 |
+| **Build system** | Nixpacks (auto-detected from package.json) |
+| **Start command** | `next start` |
+
+### Environment Variables on Railway
+
+Currently set:
+
+| Variable | Value |
+|---|---|
+| `PORT` | 3000 |
+| `RAILWAY_*` | Auto-injected by Railway |
+
+> **⚠️ Action required:** Supabase, OpenAI, Plaid, Stripe, Square, and PayPal env vars are **not yet configured**. Add them via:
+> ```bash
+> railway variables set NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+> railway variables set NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+> railway variables set SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+> railway variables set OPENAI_API_KEY=sk-...
+> railway variables set PLAID_CLIENT_ID=...
+> railway variables set PLAID_SECRET=...
+> railway variables set STRIPE_SECRET_KEY=sk_...
+> railway variables set SQUARE_ACCESS_TOKEN=...
+> railway variables set PAYPAL_CLIENT_ID=...
+> railway variables set PAYPAL_CLIENT_SECRET=...
+> ```
+
+### Common Commands
+
+```bash
+railway logs          # Tail live logs
+railway open          # Open in browser
+railway shell         # SSH into container
+railway redeploy      # Force redeploy
+railway variables     # List all env vars
+railway variables set KEY=value  # Set env var
+```
+
 ## Product Hunt Strategy
 
 - **Category:** Developer Tools (9.2% top-5 rate — 6x better than Productivity)
